@@ -61,11 +61,13 @@ data class BundlePortion(val name: String, val amount: Double)
 @Serializable
 data class BundleIngredient(
     val key: String,
-    val name: String,
-    /** `G` or `ML`. */
-    val unit: String,
+    /** Required unless [food] is given. */
+    val name: String = "",
+    /** `G` or `ML`; required unless [food] is given. */
+    val unit: String = "",
     val shelf: String = "OTHER",
-    val pack: BundlePack,
+    /** Required unless [food] is given. */
+    val pack: BundlePack = BundlePack(size = 0.0),
     /** The shop's name for it. */
     val product: String? = null,
     val url: String? = null,
@@ -81,6 +83,14 @@ data class BundleIngredient(
     @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val aliases: List<String> = emptyList(),
+    /**
+     * Version 2: the key of a food of the built-in food list (docs/PLAN.md §11.12) this ingredient is. Its name, pack,
+     * price, nutrition, portions and the rest come from the food list then; the file's own [portions] are added to
+     * the food's and a [note] replaces its note. [RecipeBundle.decode] fills them in, so a decoded bundle has none.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val food: String? = null,
 )
 
 @Serializable
@@ -238,7 +248,8 @@ data class RecipeBundle(
 
     companion object {
         const val FORMAT = "budgeting-recipes"
-        const val CURRENT_VERSION = 1
+        /** Version 2 adds [BundleIngredient.food]. */
+        const val CURRENT_VERSION = 2
 
         /** The classpath location of the starter recipe book. */
         const val STARTER_RESOURCE = "/recipes/starter-book.json"
@@ -257,26 +268,77 @@ data class RecipeBundle(
          * value, or a line pointing at an ingredient key that isn't in the file.
          */
         fun decode(text: String): BundleDecodeResult {
-            val bundle = try {
+            val read = try {
                 json.decodeFromString(serializer(), text)
             } catch (e: SerializationException) {
                 return BundleDecodeResult.Failure(listOf(describe(e)))
             } catch (e: IllegalArgumentException) {
                 return BundleDecodeResult.Failure(listOf("This file isn't valid JSON and can't be read."))
             }
-            if (bundle.format != FORMAT) {
+            if (read.format != FORMAT) {
                 return BundleDecodeResult.Failure(listOf("This doesn't look like a Budgeting recipe book."))
             }
-            if (bundle.version > CURRENT_VERSION) {
+            if (read.version > CURRENT_VERSION) {
                 return BundleDecodeResult.Failure(
                     listOf("This recipe book was made with a newer version of the app and can't be read here."),
                 )
             }
-            if (bundle.version < 1) {
+            if (read.version < 1) {
                 return BundleDecodeResult.Failure(listOf("This recipe book has an unrecognised version."))
             }
-            val problems = validate(bundle)
+            val foodProblems = mutableListOf<String>()
+            val bundle = withFoods(read, foodProblems)
+            val problems = foodProblems + validate(bundle)
             return if (problems.isEmpty()) BundleDecodeResult.Success(bundle) else BundleDecodeResult.Failure(problems)
+        }
+
+        /**
+         * True when [text] holds a recipe book, as pasted from a chat: JSON naming the format, maybe inside a Markdown
+         * code block or after a line of text.
+         */
+        fun looksLikeBundle(text: String): Boolean = "\"$FORMAT\"" in text && extractJson(text) != null
+
+        /**
+         * The JSON object in [text]: the contents of a ```json code block if there is one, else everything from the
+         * first `{` to the last `}`. Null when there is none.
+         */
+        fun extractJson(text: String): String? {
+            FENCE.find(text)?.let { block -> block.groupValues[1].trim().takeIf { it.startsWith("{") }?.let { return it } }
+            val start = text.indexOf('{')
+            val end = text.lastIndexOf('}')
+            return if (start in 0 until end) text.substring(start, end + 1) else null
+        }
+
+        private val FENCE = Regex("```(?:json|JSON)?\\s*\\n([\\s\\S]*?)```")
+
+        /** [decode] of what [looksLikeBundle] found in pasted text. */
+        fun decodePasted(text: String): BundleDecodeResult = decode(extractJson(text) ?: text)
+
+        /**
+         * [bundle] with each ingredient that names a [BundleIngredient.food] replaced by that food of the food list,
+         * keeping the file's key and adding its portions and note. A food the list doesn't have is a problem.
+         */
+        private fun withFoods(bundle: RecipeBundle, problems: MutableList<String>): RecipeBundle {
+            if (bundle.ingredients.none { it.food != null }) return bundle
+            val foods = FoodDatabase.bundle.ingredients.associateBy { it.key }
+            return bundle.copy(
+                ingredients = bundle.ingredients.map { ingredient ->
+                    val key = ingredient.food ?: return@map ingredient
+                    val food = foods[key.trim()]
+                    if (food == null) {
+                        problems += "Ingredient \"${ingredient.key}\" is the food list's \"$key\", which this app's food list doesn't have."
+                        return@map ingredient.copy(food = null)
+                    }
+                    val names = food.portions.map { Quantities.stem(it.name) }.toSet()
+                    food.copy(
+                        key = ingredient.key,
+                        portions = food.portions + ingredient.portions.filter { Quantities.stem(it.name) !in names },
+                        note = ingredient.note.ifBlank { food.note },
+                        aliases = emptyList(),
+                        food = null,
+                    )
+                },
+            )
         }
 
         /** The starter recipe book that ships with the app (4 recipes, 40 ingredients). */
@@ -316,7 +378,7 @@ data class RecipeBundle(
                 val label = "Ingredient \"${ingredient.key}\""
                 if (ingredient.key.isBlank()) problems += "An ingredient has no key."
                 else if (!keys.add(ingredient.key)) problems += "$label appears more than once."
-                if (ingredient.name.isBlank()) problems += "$label has no name."
+                if (ingredient.name.isBlank()) problems += "$label has no name (give its name, or \"food\": a food of the app's food list)."
                 if (enumOf<BaseUnit>(ingredient.unit) == null) {
                     problems += "$label has the unit \"${ingredient.unit}\"; it must be G or ML."
                 }

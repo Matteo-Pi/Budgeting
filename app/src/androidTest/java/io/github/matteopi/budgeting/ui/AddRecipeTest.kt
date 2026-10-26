@@ -7,6 +7,7 @@ import io.github.matteopi.budgeting.MainActivity
 import io.github.matteopi.budgeting.core.recipes.RecipeText
 import io.github.matteopi.budgeting.testing.HEAVY_TIMEOUT_MS
 import io.github.matteopi.budgeting.testing.UiTest
+import io.github.matteopi.budgeting.testing.allIngredients
 import io.github.matteopi.budgeting.testing.allRecipes
 import io.github.matteopi.budgeting.testing.ingredientNamed
 import io.github.matteopi.budgeting.testing.recipeCard
@@ -17,6 +18,7 @@ import io.github.matteopi.budgeting.testing.starterRecipe
 import io.github.matteopi.budgeting.testing.tagged
 import io.github.matteopi.budgeting.testing.testApp
 import io.github.matteopi.budgeting.testing.typeInTag
+import io.github.matteopi.budgeting.ui.food.recipe.RecipeDetailTags
 import io.github.matteopi.budgeting.ui.food.review.ReviewTags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -110,6 +112,67 @@ class AddRecipeTest : UiTest() {
         waitForExists(tagged(ReviewTags.line(1, "status"), "→ Tempeh"), "the tempeh matched by itself")
         waitForExists(tagged(ReviewTags.COST, "£0.56"), "the wrap's cost")
         shot("add-recipe-05-matched-by-itself")
+    }
+
+    /** A reply from a chat using the recipe skill: a sentence, then the book in a code block (docs/PLAN.md §11.7). */
+    private val skillReply = """
+        Here's the recipe in the Budgeting format:
+
+        ```json
+        {"format": "budgeting-recipes", "version": 2,
+         "ingredients": [
+           {"key": "rice", "food": "rice"},
+           {"key": "onion", "food": "onion"},
+           {"key": "paneer", "name": "Paneer", "unit": "G", "shelf": "DAIRY",
+            "pack": {"label": "226 g block", "size": 226, "pricePence": 275, "priceDate": "2026-10-26", "store": "Tesco"},
+            "per100": {"kcal": 321, "fat": 25, "saturates": 16, "carbs": 3.6, "sugars": 3.6, "fibre": 0, "protein": 21, "salt": 0.08, "addedSugars": 0},
+            "nutritionSource": "ESTIMATE", "group": "MEAT_FREE"}
+         ],
+         "recipes": [
+           {"key": "pilaf", "title": "Paneer pilaf", "shortTitle": "Pilaf", "serves": 2, "source": "CLAUDE",
+            "lines": [
+              {"group": "Main", "text": "150 g basmati rice", "ingredient": "rice", "quantity": 150},
+              {"group": "Main", "text": "1 onion, sliced", "ingredient": "onion", "quantity": 150},
+              {"group": "Main", "text": "200 g paneer, cubed", "ingredient": "paneer", "quantity": 200}
+            ],
+            "steps": [{"title": "Fry", "time": "~5 min", "body": "Fry the onion until soft."}]}
+         ]}
+        ```
+    """.trimIndent()
+
+    @Test
+    fun aRecipeInTheExactFormatIsAddedStraightAwayAndOpens() {
+        openRecipes()
+        tapIcon("Add recipe")
+        waitForExists(hasTestTag(ReviewTags.PASTE_TEXT), "the paste box", HEAVY_TIMEOUT_MS)
+        typeInTag(ReviewTags.PASTE_TEXT, skillReply)
+        tap(hasTestTag(ReviewTags.READ), "Read recipe")
+        waitForExists(hasTestTag(RecipeDetailTags.COOK), "the new recipe", HEAVY_TIMEOUT_MS)
+        waitForText("Paneer pilaf")
+        shot("add-recipe-07-exact-format")
+        val pilaf = allRecipes().single { it.title == "Paneer pilaf" }
+        assertEquals(3, pilaf.lines.count { it.ingredientId != null })
+        // The food list's rice came with its price and nutrition.
+        val rice = ingredientNamed("Long-grain white rice")
+        assertNotNull(rice.price)
+        assertNotNull(rice.micros.iron)
+    }
+
+    @Test
+    fun anExactFormatRecipeSharedIntoTheAppUsesTheIngredientsAlreadyThere() {
+        seedStarterBook()
+        seedOnboardingDone()
+        val share = Intent(Intent.ACTION_SEND)
+            .setClass(testApp, MainActivity::class.java)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, skillReply)
+        launchMain(share)
+        // The starter book has the food list's rice and onions: the import asks, with Use existing chosen.
+        waitForText("Ingredients you already have", timeoutMs = HEAVY_TIMEOUT_MS)
+        tapInDialog("Add recipes")
+        waitForExists(hasTestTag(RecipeDetailTags.COOK), "the new recipe", HEAVY_TIMEOUT_MS)
+        val rices = allIngredients().count { it.name == "Long-grain white rice" }
+        assertEquals("the rice the starter book had, not a second one", 1, rices)
     }
 
     @Test

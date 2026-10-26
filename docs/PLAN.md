@@ -3744,3 +3744,17 @@ cooking view buttons, the ingredient editor's micros, Food settings with targets
   food picked by amount has *With it*: what was last had with it, then `Sides.extrasFor` (milk with cereal, butter,
   jam and spreads with bread). Default amounts: spreads 10 g, jams, honey and nut butters 15 g, cereals 40 g (wheat
   biscuits 2), milk 125 ml.
+
+## 15. The exact recipe format and the recipe skill (2026-10-26)
+- **Bundle version 2** (`RecipeBundle.CURRENT_VERSION`): an ingredient may be `{"key": …, "food": "<food-list key>"}`
+  (optionally with extra `portions` and a `note`); `decode` replaces it with that food of the food list, so a decoded
+  book never has one. `name`, `unit` and `pack` are required only without `food`. Version-1 files read as before.
+- **Pasting and sharing**: `RecipeBundle.looksLikeBundle`/`decodePasted` find the book in a chat reply (a ```json
+  block, or the first `{` to the last `}`). *Add recipe*'s *Read recipe* and *Paste*, and text shared into the app,
+  import such a book straight away through `BundleImporter` (asking *Use existing* for ingredients the user already
+  has); one recipe then opens, several go back to the list.
+- **The skill** (`skills/budgeting-recipe/`): `SKILL.md` (the steps, the format and a checklist), `food-list.md` (every
+  food's key, unit, portions and kcal), `example.json` (the starter chilli with every ingredient from the food list)
+  and `scripts/check_bundle.py` (problems, warnings and each recipe's kcal, protein, salt, 5-a-day and cost per
+  portion, worked out as the app does, optional extras counted). `scripts/make_food_list.py` regenerates the list and
+  the example; core's `FoodListSkillTest` fails when they are out of date.

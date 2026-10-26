@@ -35,6 +35,8 @@ data class BundleImportState(
     val message: String? = null,
     /** Why a bundle file could not be read. Cleared by [BundleImporter.dismissProblems]. */
     val problems: List<String> = emptyList(),
+    /** The recipes the last import added, until [BundleImporter.importedShown]: a pasted recipe opens. */
+    val imported: List<Long>? = null,
 )
 
 /**
@@ -66,7 +68,8 @@ class BundleImporter(
     /** Offers the bundle in [text], a JSON file's contents: it is read first, and what is wrong with it is put in [BundleImportState.problems]. */
     fun offerText(text: String) {
         scope.launch(Dispatchers.Default) {
-            when (val result = RecipeBundle.decode(text)) {
+            // A file's contents, or a reply pasted from a chat with the book in a code block.
+            when (val result = RecipeBundle.decodePasted(text)) {
                 is BundleDecodeResult.Success -> offer(result.bundle)
                 is BundleDecodeResult.Failure -> mutableState.update { it.copy(problems = result.problems) }
             }
@@ -134,13 +137,17 @@ class BundleImporter(
         mutableState.update { it.copy(message = null) }
     }
 
+    fun importedShown() {
+        mutableState.update { it.copy(imported = null) }
+    }
+
     fun dismissProblems() {
         mutableState.update { it.copy(problems = emptyList()) }
     }
 
     private suspend fun runImport(bundle: RecipeBundle, choices: Map<String, MergeChoice>) {
         val result = recipes.importBundle(bundle, choices)
-        mutableState.update { it.copy(working = false, prompt = null, message = FoodFormat.importSummary(result)) }
+        mutableState.update { it.copy(working = false, prompt = null, message = FoodFormat.importSummary(result), imported = result.recipeIds) }
     }
 
     private fun failed(e: Exception) {

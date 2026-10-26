@@ -75,7 +75,7 @@ class RecipeBundleTest {
 
     @Test
     fun `a newer version is refused`() {
-        val problems = failure(valid.replace("\"version\": 1", "\"version\": 2"))
+        val problems = failure(valid.replace("\"version\": 1", "\"version\": 3"))
         assertEquals(1, problems.size)
         assertTrue(problems.single().contains("newer version"), problems.toString())
     }
@@ -146,9 +146,10 @@ class RecipeBundleTest {
 
     @Test
     fun `a missing required field is reported`() {
+        // Since version 2 an ingredient's name may come from the food list, so a missing one is a field problem.
         val problems = failure(valid.replace("\"name\": \"Eggs\", ", ""))
         assertEquals(1, problems.size)
-        assertTrue(problems.single().contains("missing"), problems.toString())
+        assertTrue(problems.single().contains("no name"), problems.toString())
     }
 
     @Test
@@ -298,5 +299,71 @@ class RecipeBundleTest {
         val small = success(valid)
         assertEquals(small, success(RecipeBundle.encode(small)))
         assertTrue(RecipeBundle.encode(small).contains("budgeting-recipes"))
+    }
+
+    // ---- Version 2: foods of the food list, and pasting from a chat ----------------------------
+
+    private val withFoods = """
+        {"format": "budgeting-recipes", "version": 2,
+         "ingredients": [
+           {"key": "rice", "food": "rice"},
+           {"key": "onion", "food": "onion", "portions": [{"name": "large", "amount": 225}], "note": "Red is fine too."},
+           {"key": "paneer", "name": "Paneer", "unit": "G", "shelf": "DAIRY",
+            "pack": {"label": "226 g block", "size": 226, "pricePence": 275, "priceDate": "2026-10-26", "store": "Tesco"},
+            "per100": {"kcal": 321, "fat": 25, "saturates": 16, "carbs": 3.6, "sugars": 3.6, "fibre": 0, "protein": 21, "salt": 0.08,
+              "addedSugars": 0, "calcium": 480},
+            "nutritionSource": "ESTIMATE", "group": "MEAT_FREE"}
+         ],
+         "recipes": [
+           {"key": "pilaf", "title": "Paneer pilaf", "serves": 2,
+            "lines": [
+              {"text": "150 g basmati rice", "ingredient": "rice", "quantity": 150},
+              {"text": "1 onion, sliced", "ingredient": "onion", "quantity": 150},
+              {"text": "200 g paneer, cubed", "ingredient": "paneer", "quantity": 200}
+            ],
+            "steps": [{"title": "Fry", "time": "~5 min", "body": "Fry the onion."}]}
+         ]}
+    """.trimIndent()
+
+    @Test
+    fun `an ingredient can be a food of the food list, with its own portions and note added`() {
+        val bundle = success(withFoods)
+        val rice = bundle.ingredients.first { it.key == "rice" }
+        val listed = FoodDatabase.byKey("rice")!!.ingredient
+        assertEquals(listed.name, rice.name)
+        assertEquals(listed.packSize, rice.pack.size)
+        assertEquals(listed.per100.kcal, rice.per100.kcal)
+        assertEquals(listed.micros, rice.per100.micros)
+        assertNull(rice.food)
+        val onion = bundle.toModels().ingredients.first { it.name == FoodDatabase.byKey("onion")!!.name }
+        assertTrue(onion.portions.any { it.name == "large" && it.amount == 225.0 }, onion.portions.toString())
+        assertTrue(onion.portions.any { it.name == "each" }, "the food's own portions stay")
+        assertEquals("Red is fine too.", onion.note)
+        val paneer = bundle.toModels().ingredients.first { it.name == "Paneer" }
+        assertEquals(480.0, paneer.micros.calcium)
+        assertNull(paneer.micros.iron)
+        // The recipe's lines point at them as usual.
+        val recipe = bundle.toModels().recipes.single()
+        assertEquals(3, recipe.lines.count { it.ingredientId != null })
+    }
+
+    @Test
+    fun `a food the list doesn't have, or an ingredient with neither a food nor its details, is a problem`() {
+        val problems = failure(withFoods.replace("\"food\": \"rice\"", "\"food\": \"unicorn_rice\""))
+        assertTrue(problems.any { "unicorn_rice" in it }, problems.toString())
+        val bare = failure(withFoods.replace("{\"key\": \"rice\", \"food\": \"rice\"}", "{\"key\": \"rice\"}"))
+        assertTrue(bare.any { "no name" in it }, bare.toString())
+        assertTrue(bare.any { "pack size" in it }, bare.toString())
+    }
+
+    @Test
+    fun `a book pasted from a chat is found in its code block or among other text`() {
+        val chat = "Here is your recipe in the Budgeting format:\n\n```json\n$withFoods\n```\n\nEnjoy!"
+        assertTrue(RecipeBundle.looksLikeBundle(chat))
+        assertIs<BundleDecodeResult.Success>(RecipeBundle.decodePasted(chat))
+        val loose = "Sure! $withFoods Let me know if you want changes."
+        assertIs<BundleDecodeResult.Success>(RecipeBundle.decodePasted(loose))
+        assertTrue(!RecipeBundle.looksLikeBundle("Chilli\n\nIngredients\n- 1 onion\n\nMethod\n1. Fry"))
+        assertEquals(2, RecipeBundle.CURRENT_VERSION)
     }
 }

@@ -1,0 +1,327 @@
+{
+ "format": "budgeting-recipes",
+ "version": 2,
+ "about": "Example: the starter book's chilli, every ingredient taken from the app's food list.",
+ "ingredients": [
+  {
+   "key": "beef_mince_5",
+   "food": "beef_mince_5"
+  },
+  {
+   "key": "olive_oil",
+   "food": "olive_oil"
+  },
+  {
+   "key": "onion",
+   "food": "onion"
+  },
+  {
+   "key": "pepper_bell",
+   "food": "pepper_bell"
+  },
+  {
+   "key": "carrot",
+   "food": "carrot"
+  },
+  {
+   "key": "garlic",
+   "food": "garlic"
+  },
+  {
+   "key": "chilli",
+   "food": "chilli"
+  },
+  {
+   "key": "cumin",
+   "food": "cumin"
+  },
+  {
+   "key": "chilli_powder",
+   "food": "chilli_powder"
+  },
+  {
+   "key": "smoked_paprika",
+   "food": "smoked_paprika"
+  },
+  {
+   "key": "mixed_herbs",
+   "food": "mixed_herbs"
+  },
+  {
+   "key": "tomato_puree",
+   "food": "tomato_puree"
+  },
+  {
+   "key": "tomatoes_chopped",
+   "food": "tomatoes_chopped"
+  },
+  {
+   "key": "red_lentils",
+   "food": "red_lentils"
+  },
+  {
+   "key": "kidney_beans",
+   "food": "kidney_beans"
+  },
+  {
+   "key": "stock_cube",
+   "food": "stock_cube"
+  },
+  {
+   "key": "black_pepper",
+   "food": "black_pepper"
+  },
+  {
+   "key": "salt",
+   "food": "salt"
+  },
+  {
+   "key": "lemon",
+   "food": "lemon"
+  },
+  {
+   "key": "rice",
+   "food": "rice"
+  }
+ ],
+ "recipes": [
+  {
+   "key": "chilli",
+   "title": "Beef, Bean & Lentil Chilli",
+   "shortTitle": "Chilli",
+   "tagline": "Browned mince, bloomed spices and red lentils that melt into the sauce. Cook once, eat one, freeze three.",
+   "style": "Hob · one pot · batch of 4 · freezes well",
+   "serves": 4,
+   "prepMins": 20,
+   "cookMins": 55,
+   "timeNote": "Allow about 1½ hours.",
+   "servedWith": "Served with 100 g rice per portion (included in the numbers).",
+   "tags": [
+    "beef",
+    "rice",
+    "batch",
+    "freezes well"
+   ],
+   "rating": 0,
+   "notes": "",
+   "source": "CLAUDE",
+   "added": "2026-10-17",
+   "lines": [
+    {
+     "group": "Main",
+     "text": "500 g lean beef mince (5% fat)",
+     "ingredient": "beef_mince_5",
+     "quantity": 500,
+     "optional": false
+    },
+    {
+     "group": "Main",
+     "text": "1 tbsp olive oil",
+     "ingredient": "olive_oil",
+     "quantity": 15,
+     "optional": false
+    },
+    {
+     "group": "Vegetables",
+     "text": "2 onions, diced about 1 cm",
+     "ingredient": "onion",
+     "quantity": 300,
+     "optional": false
+    },
+    {
+     "group": "Vegetables",
+     "text": "2 peppers (any colour), seeds and white pith removed, in 1.5 cm pieces",
+     "ingredient": "pepper_bell",
+     "quantity": 300,
+     "optional": false
+    },
+    {
+     "group": "Vegetables",
+     "text": "2 carrots, diced about 1 cm (small, so they soften in time)",
+     "ingredient": "carrot",
+     "quantity": 160,
+     "optional": false
+    },
+    {
+     "group": "Vegetables",
+     "text": "4 garlic cloves, minced",
+     "ingredient": "garlic",
+     "quantity": 20,
+     "optional": false
+    },
+    {
+     "group": "Vegetables",
+     "text": "1 bird's eye chilli, finely chopped (the heat)",
+     "ingredient": "chilli",
+     "quantity": 1.5,
+     "optional": true
+    },
+    {
+     "group": "Spice bowl",
+     "text": "2 tsp ground cumin",
+     "ingredient": "cumin",
+     "quantity": 4,
+     "optional": false
+    },
+    {
+     "group": "Spice bowl",
+     "text": "2 tsp mild chilli powder",
+     "ingredient": "chilli_powder",
+     "quantity": 5.4,
+     "optional": false
+    },
+    {
+     "group": "Spice bowl",
+     "text": "2 tsp smoked paprika",
+     "ingredient": "smoked_paprika",
+     "quantity": 4.8,
+     "optional": false
+    },
+    {
+     "group": "Spice bowl",
+     "text": "1 tsp mixed herbs",
+     "ingredient": "mixed_herbs",
+     "quantity": 1,
+     "optional": false
+    },
+    {
+     "group": "Sauce",
+     "text": "2 tbsp tomato purée",
+     "ingredient": "tomato_puree",
+     "quantity": 30,
+     "optional": false
+    },
+    {
+     "group": "Sauce",
+     "text": "2 × 400 g tins chopped tomatoes",
+     "ingredient": "tomatoes_chopped",
+     "quantity": 800,
+     "optional": false
+    },
+    {
+     "group": "Sauce",
+     "text": "100 g dried red split lentils, rinsed",
+     "ingredient": "red_lentils",
+     "quantity": 100,
+     "optional": false
+    },
+    {
+     "group": "Sauce",
+     "text": "2 × 400 g tins kidney beans, drained and rinsed",
+     "ingredient": "kidney_beans",
+     "quantity": 480,
+     "optional": false
+    },
+    {
+     "group": "Sauce",
+     "text": "1 stock cube (beef best, chicken fine)",
+     "ingredient": "stock_cube",
+     "quantity": 10,
+     "optional": false
+    },
+    {
+     "group": "Sauce",
+     "text": "400 ml boiling water, for the stock",
+     "ingredient": null,
+     "quantity": null,
+     "optional": false
+    },
+    {
+     "group": "Finish and serve",
+     "text": "¼ tsp black pepper",
+     "ingredient": "black_pepper",
+     "quantity": 0.6,
+     "optional": false
+    },
+    {
+     "group": "Finish and serve",
+     "text": "Salt only after tasting (up to ¼ tsp)",
+     "ingredient": "salt",
+     "quantity": 1.5,
+     "optional": true
+    },
+    {
+     "group": "Finish and serve",
+     "text": "½ lemon or a lime",
+     "ingredient": "lemon",
+     "quantity": 20,
+     "optional": false
+    },
+    {
+     "group": "Finish and serve",
+     "text": "400 g rice (100 g per portion), cooked fresh each time",
+     "ingredient": "rice",
+     "quantity": 400,
+     "optional": false
+    }
+   ],
+   "steps": [
+    {
+     "title": "Prep everything",
+     "time": "~20 min",
+     "body": "Chop the veg. Tip all four spices into one small bowl: they cook in under a minute, so there's no time to open jars later. Make the stock. Rinse the lentils in the sieve until the water runs mostly clear, and pick out any tiny stones. Drain and rinse the beans. Open the tomato tins."
+    },
+    {
+     "title": "Brown the mince",
+     "time": "~10 min",
+     "body": "Oil in the pot, then the mince. Press it into one flat layer and leave it alone for 4–5 min, then break it up with the spoon. Grey liquid will pool: that's water leaving the meat. Keep going until it boils away.\n\nReady when: the bubbling turns to a sizzle and the pieces are brown and crumbly."
+    },
+    {
+     "title": "Veg in",
+     "time": "8–10 min",
+     "body": "Onion, carrot, pepper and a pinch of salt straight in with the mince. Their water lifts the brown bits off the base as they cook.\n\nReady when: the onion is soft and see-through.\n\nIf the base goes darker than chestnut brown: splash in about 50 ml of the stock and scrape."
+    },
+    {
+     "title": "Garlic and chilli",
+     "time": "~1 min",
+     "body": "Stir until fragrant."
+    },
+    {
+     "title": "Bloom the spices",
+     "time": "30–45 sec",
+     "body": "Heat down to medium-low, tip in the spice bowl and stir constantly. The flavour dissolves into the hot fat and loses its raw, dusty taste.\n\nReady when: it smells strongly fragrant and darkens slightly.\n\nIf it smells acrid or looks black: go straight to the next step. The liquid stops it instantly."
+    },
+    {
+     "title": "Liquid in",
+     "time": null,
+     "body": "Tomatoes, tomato purée, stock, lentils and pepper, scraping the base. The purée goes in with the liquid because its sugar scorches in a dry pan. Bring to a bubble."
+    },
+    {
+     "title": "Simmer",
+     "time": "~25 min",
+     "body": "Lid ajar so water escapes and the sauce thickens. Low–medium, steady gentle bubbles. Stir every 5 min, scraping the bottom, because lentils sink and stick. If it gets very thick before the lentils soften, add about 100 ml water.\n\nReady when: the lentils have mostly melted into the sauce with no chalky bite.\n\nEating tonight? Start the rice now: 100 g rice to about 180 ml water."
+    },
+    {
+     "title": "Beans in",
+     "time": "~10 min",
+     "body": "They're already cooked, so they only need heating through. Adding them late keeps them whole.\n\nReady when: a spoon dragged across the base leaves a trail that stays open for a second."
+    },
+    {
+     "title": "Taste and finish",
+     "time": null,
+     "body": "Taste before adding any salt: the stock cube is already salty. Squeeze in the lemon to lift the rich, long-cooked flavour."
+    }
+   ],
+   "tips": [
+    "Medium heat unless a step says otherwise. Timers are guides; the cues win.",
+    "Tesco's 20% fat mince (£3.25 for 500 g) makes it about 45p a portion cheaper, with about 20 g more fat and 8.5 g more saturates per portion, less whatever you spoon off.",
+    "Lower salt: use a reduced-salt stock cube or skip the final salt.",
+    "More energy: more rice (25 g extra adds about 90 kcal), 30 g grated cheddar (about +125 kcal and +7 g protein) or a tortilla wrap."
+   ],
+   "equipment": [
+    "A pot of at least 4 litres, with a lid. It makes about 3 litres. If yours is smaller, brown the mince in a frying pan, then move everything into your biggest saucepan.",
+    "Sieve or colander, wooden spoon, small bowl for the spices, jug for the stock.",
+    "4 freezer containers of about 750 ml, plus tape and a pen for labels."
+   ],
+   "storage": [
+    "Cool fast. Portion straight into containers, lids off until the steam stops, then freeze within 2 hours. Never put the whole hot pot in the fridge.",
+    "Leave a 1–2 cm gap at the top: liquid expands as it freezes.",
+    "Label with the name and date. Best within about 3 months.",
+    "Freeze the chilli, not the rice. Cook rice fresh; it's the risky one to reheat.",
+    "Defrost in the fridge overnight and eat within 24 hours.",
+    "Reheat until piping hot and steaming all the way through. In the microwave, stir halfway to kill cold spots. Reheat once, never refreeze.",
+    "Mince bought frozen? Defrost it, cook it, then freeze the chilli. Never refreeze raw meat that has been defrosted."
+   ]
+  }
+ ]
+}

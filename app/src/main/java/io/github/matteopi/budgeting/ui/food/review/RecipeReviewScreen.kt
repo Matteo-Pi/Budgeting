@@ -1,5 +1,8 @@
 package io.github.matteopi.budgeting.ui.food.review
 
+import io.github.matteopi.budgeting.ui.food.components.BundleImportDialogs
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.LinearProgressIndicator
 import android.content.ClipboardManager
 import android.content.Context
 import android.widget.Toast
@@ -139,6 +142,22 @@ private fun RecipeReviewScreen(
     val saving by viewModel.saving.collectAsStateWithLifecycle()
     val saveError by viewModel.saveError.collectAsStateWithLifecycle()
     var askDiscard by remember { mutableStateOf(false) }
+    val importState by viewModel.importer.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    // A pasted recipe book imports at once: one recipe opens, several go back to the list.
+    LaunchedEffect(importState.imported, importState.message) {
+        val message = importState.message
+        val ids = importState.imported
+        if (message != null) {
+            Toast.makeText(context.applicationContext, message, Toast.LENGTH_SHORT).show()
+            viewModel.importer.messageShown()
+        }
+        if (ids != null) {
+            viewModel.importer.importedShown()
+            if (ids.size == 1) onSaved(ids.single()) else onBack()
+        }
+    }
 
     // Leaving a review that has been changed asks first: a long review is a lot to retype.
     val dirty = phase == ReviewPhase.REVIEW && !saving && viewModel.isDirty(edit)
@@ -181,11 +200,15 @@ private fun RecipeReviewScreen(
                 message = "This recipe is no longer there.",
                 modifier = Modifier.padding(innerPadding),
             )
-            ReviewPhase.PASTE -> PasteStep(viewModel = viewModel, modifier = Modifier.padding(innerPadding))
+            ReviewPhase.PASTE -> Column(Modifier.padding(innerPadding)) {
+                if (importState.working) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                PasteStep(viewModel = viewModel)
+            }
             ReviewPhase.REVIEW -> ReviewBody(viewModel = viewModel, modifier = Modifier.fillMaxSize().padding(innerPadding))
         }
     }
 
+    BundleImportDialogs(state = importState, importer = viewModel.importer)
     if (askDiscard) {
         ConfirmDialog(
             title = "Discard your changes?",
@@ -219,7 +242,8 @@ private fun PasteStep(viewModel: RecipeReviewViewModel, modifier: Modifier = Mod
     ) {
         Text(
             text = "Copy a recipe (from a chat with Claude, a website or this app's Copy recipe) and press Paste. " +
-                "Or type one: a title, an Ingredients list and a Method. You can fix everything on the next screen.",
+                "Or type one: a title, an Ingredients list and a Method. You can fix everything on the next screen. " +
+                "A recipe in the exact Budgeting format (from the recipe skill) is added straight away.",
             style = MaterialTheme.typography.bodyMedium,
         )
         OutlinedTextField(

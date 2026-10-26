@@ -1,5 +1,8 @@
 package io.github.matteopi.budgeting.ui.food.review
 
+import io.github.matteopi.budgeting.core.recipes.RecipeBundle
+import io.github.matteopi.budgeting.ui.food.components.BundleImporter
+import kotlinx.coroutines.CoroutineScope
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -74,7 +77,11 @@ class RecipeReviewViewModel(
     private val clock: Clock,
     private val recipeId: Long?,
     private val textFile: File?,
+    appScope: CoroutineScope,
 ) : ViewModel() {
+
+    /** A pasted or shared recipe book (the exact format, docs/PLAN.md §11.7) is imported instead of reviewed. */
+    val importer = BundleImporter(recipeRepository, appScope)
 
     private val mutablePhase = MutableStateFlow(ReviewPhase.LOADING)
     val phase: StateFlow<ReviewPhase> = mutablePhase.asStateFlow()
@@ -167,7 +174,12 @@ class RecipeReviewViewModel(
             }
             if (!text.isNullOrBlank()) {
                 mutablePasteText.value = text
-                review(text)
+                if (RecipeBundle.looksLikeBundle(text)) {
+                    mutablePhase.value = ReviewPhase.PASTE
+                    importer.offerText(text)
+                } else {
+                    review(text)
+                }
                 return
             }
         }
@@ -184,6 +196,10 @@ class RecipeReviewViewModel(
     fun readRecipe() {
         val text = mutablePasteText.value
         if (text.isBlank()) return
+        if (RecipeBundle.looksLikeBundle(text)) {
+            importer.offerText(text)
+            return
+        }
         viewModelScope.launch { review(text) }
     }
 
@@ -407,6 +423,7 @@ class RecipeReviewViewModel(
                     clock = container.clock,
                     recipeId = recipeId,
                     textFile = file,
+                    appScope = container.appScope,
                 )
             }
         }
