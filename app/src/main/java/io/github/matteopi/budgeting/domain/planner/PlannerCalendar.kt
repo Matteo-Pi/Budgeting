@@ -63,7 +63,28 @@ class PlannerCalendar(
 ) {
     private val refreshes = MutableStateFlow(0)
 
+    /** When [syncFromPhone] last asked Android to sync, in epoch millis. */
+    @Volatile private var lastSync = 0L
+
     fun refresh() = refreshes.update { it + 1 }
+
+    /**
+     * Every time the app is opened (docs/PLAN.md §13.7): the linked calendars are read again, and Android is asked to
+     * sync the phone's calendar accounts so events added on another device come in; when they arrive, the screens
+     * update by themselves. At most once a minute, so going in and out of the app doesn't keep asking.
+     */
+    suspend fun syncFromPhone() {
+        refresh()
+        if (settingsStore.plannerCalendars.first().read.isEmpty()) return
+        val now = clock.nowMillis()
+        if (now - lastSync < SYNC_GAP_MILLIS) return
+        lastSync = now
+        access.requestSync()
+    }
+
+    private companion object {
+        const val SYNC_GAP_MILLIS = 60_000L
+    }
 
     fun observe(from: Instant, to: Instant): Flow<CalendarState> =
         combine(settingsStore.plannerCalendars, refreshes, access.changes(), timetableRepository.observeLinkedEventIds()) { settings, _, _, linked ->

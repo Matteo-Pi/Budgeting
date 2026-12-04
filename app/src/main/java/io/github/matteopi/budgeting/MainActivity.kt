@@ -145,6 +145,13 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    /** Each time the app comes to the front, the phone's calendars are read again and asked to sync (docs/PLAN.md §13.7). */
+    override fun onStart() {
+        super.onStart()
+        val container = (application as BudgetApp).container
+        container.appScope.launch { container.plannerCalendar.syncFromPhone() }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         handleReceiptIntent(intent)

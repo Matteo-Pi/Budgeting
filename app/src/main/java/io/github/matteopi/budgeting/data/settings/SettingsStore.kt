@@ -337,6 +337,16 @@ class SettingsStore(context: Context) {
         dataStore.edit { it[PlannerKeys.CALENDARS] = PlannerSettingsCodec.encodeCalendars(settings) }
     }
 
+    /**
+     * Changes the calendar settings in one edit, so two changes made close together (ticking two calendars quickly)
+     * both stay: reading the settings and then writing them separately let the second change overwrite the first.
+     */
+    suspend fun updatePlannerCalendars(change: (PlannerCalendarSettings) -> PlannerCalendarSettings) {
+        dataStore.edit { prefs ->
+            prefs[PlannerKeys.CALENDARS] = PlannerSettingsCodec.encodeCalendars(change(PlannerSettingsCodec.decodeCalendars(prefs[PlannerKeys.CALENDARS])))
+        }
+    }
+
     /** The user's day: where the record's days start and end, and wake and sleep times. In backups. */
     val plannerDay: Flow<DaySettings> = dataStore.data.map { prefs -> PlannerSettingsCodec.decodeDay(prefs[PlannerKeys.DAY]) }
         .distinctUntilChanged()

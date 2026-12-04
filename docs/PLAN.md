@@ -3758,3 +3758,15 @@ cooking view buttons, the ingredient editor's micros, Food settings with targets
   and `scripts/check_bundle.py` (problems, warnings and each recipe's kcal, protein, salt, 5-a-day and cost per
   portion, worked out as the app does, optional extras counted). `scripts/make_food_list.py` regenerates the list and
   the example; core's `FoodListSkillTest` fails when they are out of date.
+
+## 16. Calendars: several at once, and a sync on opening (2026-12-04)
+- **Bug**: ticking calendars on *Calendars* kept only one when ticked in quick succession. Each tick read the saved
+  choice and wrote it back as two separate steps on the app's scope, and its checkbox only changed after the save and
+  a re-read of the phone's calendars, so the next tick often started from the same old choice and replaced the first.
+  `SettingsStore.updatePlannerCalendars` now changes the choice in one DataStore edit, a tick shows at once (pending
+  ticks overlay the saved ones until saved), and unticking finds the choice by id or account and name without the
+  screen's state. `data/CalendarChoiceTest` ticks three calendars back to back.
+- **On opening**: `MainActivity.onStart` calls `PlannerCalendar.syncFromPhone`, which re-reads the linked calendars
+  and, at most once a minute, asks Android to sync every non-local calendar account (`CalendarAccess.requestSync`,
+  manual and expedited); what the sync brings arrives through the calendar content observer. The *Calendars* list
+  also follows that observer, so a calendar added by a sync appears while it is open.

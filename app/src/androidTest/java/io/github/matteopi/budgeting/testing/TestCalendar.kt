@@ -157,13 +157,13 @@ class TestCalendar private constructor(val id: Long, private val zone: ZoneId) {
             .appendQueryParameter(CalendarContract.Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL)
             .build()
 
-        /** Creates the calendar; the calendar permissions must already be granted. */
-        fun create(zone: ZoneId = appContainer.clock.zone()): TestCalendar {
+        /** Creates the calendar (named [name]); the calendar permissions must already be granted. */
+        fun create(zone: ZoneId = appContainer.clock.zone(), name: String = NAME): TestCalendar {
             val values = ContentValues().apply {
                 put(CalendarContract.Calendars.ACCOUNT_NAME, ACCOUNT)
                 put(CalendarContract.Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL)
-                put(CalendarContract.Calendars.NAME, NAME)
-                put(CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, NAME)
+                put(CalendarContract.Calendars.NAME, name)
+                put(CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, name)
                 put(CalendarContract.Calendars.CALENDAR_COLOR, COLOUR.toInt())
                 put(CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL, CalendarContract.Calendars.CAL_ACCESS_OWNER)
                 put(CalendarContract.Calendars.OWNER_ACCOUNT, ACCOUNT)

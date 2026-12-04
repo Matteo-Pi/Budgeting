@@ -53,20 +53,25 @@ class CalendarsViewModel(
 ) : ViewModel() {
     private val refreshes = MutableStateFlow(0)
 
-    val state: StateFlow<CalendarsUiState> = combine(settingsStore.plannerCalendars, refreshes) { settings, _ -> settings }
-        .mapLatest { settings ->
-            val calendars = access.calendars()
-            CalendarsUiState(
-                loading = false,
-                canRead = access.canRead(),
-                canWrite = access.canWrite(),
-                calendars = calendars,
-                settings = settings,
-                readIds = resolveCalendars(settings.read, calendars).map { it.id }.toSet(),
-                writeId = settings.writeTo?.let { resolveCalendars(listOf(it), calendars).firstOrNull()?.id },
-            )
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CalendarsUiState())
+    /** Ticks not saved yet (calendar id to shown), so a tick shows at once instead of after the save and re-read. */
+    private val pending = MutableStateFlow<Map<Long, Boolean>>(emptyMap())
+
+    /** The phone's calendars, read again on every change to them (a sync adding one) and on [refresh]. */
+    private val phone = combine(refreshes, access.changes()) { _, _ -> Unit }
+        .mapLatest { Triple(access.calendars(), access.canRead(), access.canWrite()) }
+
+    val state: StateFlow<CalendarsUiState> = combine(settingsStore.plannerCalendars, phone, pending) { settings, (calendars, canRead, canWrite), ticks ->
+        val saved = resolveCalendars(settings.read, calendars).map { it.id }.toSet()
+        CalendarsUiState(
+            loading = false,
+            canRead = canRead,
+            canWrite = canWrite,
+            calendars = calendars,
+            settings = settings,
+            readIds = saved + ticks.filterValues { it }.keys - ticks.filterValues { !it }.keys,
+            writeId = settings.writeTo?.let { resolveCalendars(listOf(it), calendars).firstOrNull()?.id },
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CalendarsUiState())
 
     /** After a permission answer or the screen coming back: the permissions and calendars are read again. */
     fun refresh() {
@@ -74,9 +79,13 @@ class CalendarsViewModel(
         plannerCalendar.refresh()
     }
 
-    fun setShown(calendar: CalendarInfo, shown: Boolean) = edit { settings ->
-        val others = settings.read.filter { resolveCalendars(listOf(it), state.value.calendars).firstOrNull()?.id != calendar.id }
-        settings.copy(read = if (shown) others + calendar.choice() else others)
+    fun setShown(calendar: CalendarInfo, shown: Boolean) {
+        pending.update { it + (calendar.id to shown) }
+        edit(after = { pending.update { it - calendar.id } }) { settings ->
+            // The choice for this calendar, found by id or by account and name (as resolveCalendars finds it).
+            val others = settings.read.filter { it.id != calendar.id && !(it.account == calendar.accountName && it.name == calendar.name) }
+            settings.copy(read = if (shown) others + calendar.choice() else others)
+        }
     }
 
     /** Writing back to [calendar], or off with null (what was written stays; *Remove what the app added* clears it). */
@@ -92,9 +101,15 @@ class CalendarsViewModel(
         }
     }
 
-    private fun edit(sync: Boolean = false, change: (PlannerCalendarSettings) -> PlannerCalendarSettings) {
+    /** Saves [change] in one edit (see [SettingsStore.updatePlannerCalendars]), then [after], then a sync if asked. */
+    private fun edit(sync: Boolean = false, after: () -> Unit = {}, change: (PlannerCalendarSettings) -> PlannerCalendarSettings) {
         appScope.launch {
-            settingsStore.setPlannerCalendars(change(settingsStore.plannerCalendars.first()))
+            try {
+                settingsStore.updatePlannerCalendars(change)
+            } finally {
+                after()
+            }
+            plannerCalendar.refresh()
             if (sync) calendarSync.sync()
         }
     }

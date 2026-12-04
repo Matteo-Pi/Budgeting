@@ -1,13 +1,16 @@
 package io.github.matteopi.budgeting.data.calendar
 
 import android.Manifest
+import android.accounts.Account
 import android.content.ContentProviderOperation
+import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
 import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.net.Uri
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.CalendarContract
@@ -129,6 +132,27 @@ class CalendarAccess(private val context: Context) {
             }
             result
         }
+
+    /**
+     * Asks Android to sync every calendar account on the phone now (Google's, and any other that syncs), so events
+     * added elsewhere arrive without waiting for its own schedule. The sync runs in the background, and [changes] then
+     * signals what it brings. Local calendars have nothing to sync; an account Android won't sync is skipped. Returns
+     * how many accounts were asked.
+     */
+    suspend fun requestSync(): Int = withContext(Dispatchers.IO) {
+        if (!canRead()) return@withContext 0
+        val accounts = calendars()
+            .filter { it.accountType != CalendarContract.ACCOUNT_TYPE_LOCAL && it.accountName.isNotBlank() && it.accountType.isNotBlank() }
+            .map { Account(it.accountName, it.accountType) }
+            .distinct()
+        val extras = Bundle().apply {
+            putBoolean(ContentResolver.SYNC_EXTRAS_MANUAL, true)
+            putBoolean(ContentResolver.SYNC_EXTRAS_EXPEDITED, true)
+        }
+        accounts.count { account ->
+            runCatching { ContentResolver.requestSync(account, CalendarContract.AUTHORITY, extras) }.isSuccess
+        }
+    }
 
     /** A signal on every change to the phone's calendars (a sync, an edit), conflated: the first comes straight away. */
     fun changes(): Flow<Unit> = callbackFlow {
