@@ -1,0 +1,450 @@
+=== 16:16:40
+               total        used        free      shared  buff/cache   available
+Mem:           15982        4346        5468          50        6561       11635
+Swap:           9215           0        9215
+    3347 MB qemu-system-x86
+     211 MB Runner.Worker
+     115 MB provjobd3313648
+     104 MB Runner.Listener
+      80 MB dockerd
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1580364 kB
+SwapFree:        1900748 kB
+/dev/block/dm-38 5.8G 222M  5.4G   4% /data/user/0
+/dev/fuse        5.8G 223M  5.4G   4% /storage/emulated
+=== 16:17:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5455        4212          50        6708       10526
+Swap:           9215           0        9215
+    3504 MB qemu-system-x86
+     757 MB java
+     211 MB Runner.Worker
+     153 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1224400 kB
+SwapFree:        1815244 kB
+/dev/block/dm-38 5.8G 326M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 326M  5.3G   6% /storage/emulated
+=== 16:18:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5457        4205          50        6713       10524
+Swap:           9215           0        9215
+    3504 MB qemu-system-x86
+     757 MB java
+     211 MB Runner.Worker
+     154 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1258692 kB
+SwapFree:        1815500 kB
+/dev/block/dm-38 5.8G 326M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 326M  5.3G   6% /storage/emulated
+=== 16:19:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5457        4198          50        6721       10524
+Swap:           9215           0        9215
+    3505 MB qemu-system-x86
+     757 MB java
+     211 MB Runner.Worker
+     154 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1174688 kB
+SwapFree:        1815500 kB
+/dev/block/dm-38 5.8G 328M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 328M  5.3G   6% /storage/emulated
+=== 16:20:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5458        4187          50        6731       10523
+Swap:           9215           0        9215
+    3505 MB qemu-system-x86
+     757 MB java
+     211 MB Runner.Worker
+     154 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1164796 kB
+SwapFree:        1815500 kB
+/dev/block/dm-38 5.8G 326M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 326M  5.3G   6% /storage/emulated
+=== 16:21:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5461        4179          50        6736       10520
+Swap:           9215           0        9215
+    3505 MB qemu-system-x86
+     757 MB java
+     211 MB Runner.Worker
+     155 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1242712 kB
+SwapFree:        1815500 kB
+/dev/block/dm-38 5.8G 326M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 326M  5.3G   6% /storage/emulated
+=== 16:22:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5462        4173          50        6741       10519
+Swap:           9215           0        9215
+    3505 MB qemu-system-x86
+     758 MB java
+     211 MB Runner.Worker
+     155 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1310904 kB
+SwapFree:        1815500 kB
+/dev/block/dm-38 5.8G 326M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 326M  5.3G   6% /storage/emulated
+=== 16:23:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5705        3926          50        6745       10276
+Swap:           9215           0        9215
+    3742 MB qemu-system-x86
+     758 MB java
+     211 MB Runner.Worker
+     155 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1099904 kB
+SwapFree:        1808332 kB
+/dev/block/dm-38 5.8G 329M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 329M  5.3G   6% /storage/emulated
+=== 16:24:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5739        3889          50        6749       10242
+Swap:           9215           0        9215
+    3782 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     156 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1254924 kB
+SwapFree:        1813196 kB
+/dev/block/dm-38 5.8G 329M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 329M  5.3G   6% /storage/emulated
+=== 16:25:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5840        3784          51        6752       10141
+Swap:           9215           0        9215
+    3880 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     156 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1126912 kB
+SwapFree:        1812940 kB
+/dev/block/dm-38 5.8G 331M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 331M  5.3G   6% /storage/emulated
+=== 16:26:41
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5843        3780          51        6754       10138
+Swap:           9215           0        9215
+    3882 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     156 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1129192 kB
+SwapFree:        1843148 kB
+/dev/block/dm-38 5.8G 333M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 333M  5.3G   6% /storage/emulated
+=== 16:27:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5845        3777          51        6755       10136
+Swap:           9215           0        9215
+    3882 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     156 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1199324 kB
+SwapFree:        1843148 kB
+/dev/block/dm-38 5.8G 332M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 332M  5.3G   6% /storage/emulated
+=== 16:28:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5868        3751          51        6757       10113
+Swap:           9215           0        9215
+    3903 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     156 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1181936 kB
+SwapFree:        1843404 kB
+/dev/block/dm-38 5.8G 333M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 333M  5.3G   6% /storage/emulated
+=== 16:29:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5910        3705          51        6761       10071
+Swap:           9215           0        9215
+    3941 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1170964 kB
+SwapFree:        1843404 kB
+/dev/block/dm-38 5.8G 335M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 335M  5.3G   6% /storage/emulated
+=== 16:30:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6004        3608          51        6765        9977
+Swap:           9215           0        9215
+    4038 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1150380 kB
+SwapFree:        1843404 kB
+/dev/block/dm-38 5.8G 337M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 337M  5.3G   6% /storage/emulated
+=== 16:31:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6002        3607          51        6768        9980
+Swap:           9215           0        9215
+    4038 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1130296 kB
+SwapFree:        1842892 kB
+/dev/block/dm-38 5.8G 338M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 338M  5.3G   6% /storage/emulated
+=== 16:32:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6003        3603          51        6771        9978
+Swap:           9215           0        9215
+    4038 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1144348 kB
+SwapFree:        1840332 kB
+/dev/block/dm-38 5.8G 341M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 341M  5.3G   6% /storage/emulated
+=== 16:33:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6028        3574          51        6774        9953
+Swap:           9215           0        9215
+    4058 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1127272 kB
+SwapFree:        1840588 kB
+/dev/block/dm-38 5.8G 343M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 343M  5.3G   6% /storage/emulated
+=== 16:34:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6065        3534          51        6778        9916
+Swap:           9215           0        9215
+    4096 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1149432 kB
+SwapFree:        1840332 kB
+/dev/block/dm-38 5.8G 345M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 345M  5.3G   6% /storage/emulated
+=== 16:35:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6130        3467          51        6780        9851
+Swap:           9215           0        9215
+    4159 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1104884 kB
+SwapFree:        1838284 kB
+/dev/block/dm-38 5.8G 346M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 346M  5.3G   6% /storage/emulated
+=== 16:36:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6132        3462          51        6783        9849
+Swap:           9215           0        9215
+    4162 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1285416 kB
+SwapFree:        1843148 kB
+/dev/block/dm-38 5.8G 347M  5.3G   6% /data/user/0
+/dev/fuse        5.8G 347M  5.3G   6% /storage/emulated
+=== 16:37:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6134        3457          51        6786        9847
+Swap:           9215           0        9215
+    4161 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1140488 kB
+SwapFree:        1839820 kB
+/dev/block/dm-38 5.8G 350M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 350M  5.3G   7% /storage/emulated
+=== 16:38:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6178        3410          51        6789        9803
+Swap:           9215           0        9215
+    4210 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     157 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1155364 kB
+SwapFree:        1842380 kB
+/dev/block/dm-38 5.8G 351M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 351M  5.3G   7% /storage/emulated
+=== 16:39:42
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6188        3396          51        6793        9793
+Swap:           9215           0        9215
+    4210 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     158 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1165592 kB
+SwapFree:        1842380 kB
+/dev/block/dm-38 5.8G 354M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 354M  5.3G   7% /storage/emulated
+=== 16:40:43
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6188        3392          52        6797        9793
+Swap:           9215           0        9215
+    4210 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     158 MB java
+     115 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1332568 kB
+SwapFree:        1842380 kB
+/dev/block/dm-38 5.8G 354M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 354M  5.3G   7% /storage/emulated
+=== 16:41:43
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6187        3391          52        6799        9794
+Swap:           9215           0        9215
+    4210 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     158 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1190244 kB
+SwapFree:        1842636 kB
+/dev/block/dm-38 5.8G 356M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 356M  5.3G   7% /storage/emulated
+=== 16:42:43
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6200        3376          52        6801        9781
+Swap:           9215           0        9215
+    4230 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     158 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1172504 kB
+SwapFree:        1842380 kB
+/dev/block/dm-38 5.8G 356M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 356M  5.3G   7% /storage/emulated
+=== 16:43:43
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6230        3343          52        6805        9751
+Swap:           9215           0        9215
+    4250 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     158 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1146280 kB
+SwapFree:        1842636 kB
+/dev/block/dm-38 5.8G 358M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 358M  5.3G   7% /storage/emulated
+=== 16:44:43
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6382        3186          52        6809        9599
+Swap:           9215           0        9215
+    4408 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     158 MB java
+     113 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1143992 kB
+SwapFree:        1843660 kB
+/dev/block/dm-38 5.8G 360M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 360M  5.3G   7% /storage/emulated
+=== 16:45:43
+               total        used        free      shared  buff/cache   available
+Mem:           15982        6392        3173          52        6812        9589
+Swap:           9215           0        9215
+    4418 MB qemu-system-x86
+     758 MB java
+     212 MB Runner.Worker
+     159 MB java
+     114 MB provjobd3313648
+/dev/root       145G   48G   97G  33% /
+MemTotal:        2534336 kB
+MemAvailable:    1324560 kB
+SwapFree:        1843916 kB
+/dev/block/dm-38 5.8G 359M  5.3G   7% /data/user/0
+/dev/fuse        5.8G 359M  5.3G   7% /storage/emulated

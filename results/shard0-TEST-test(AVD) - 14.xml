@@ -1,0 +1,527 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="249" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-04T16:41:23" hostname="localhost">
+  <testsuite name="io.github.matteopi.budgeting.SmokeTest" tests="1" failures="0" errors="0" skipped="0" time="2.524" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="freshInstallOpensOnboarding" classname="io.github.matteopi.budgeting.SmokeTest" time="2.524" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.AccountRepositoryTest" tests="4" failures="0" errors="0" skipped="0" time="1.246" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="deletingTheDefaultMovesItToTheEarliestRemainingAccount" classname="io.github.matteopi.budgeting.data.AccountRepositoryTest" time="0.340" />
+    <testcase name="aDefaultChosenInSettingsSurvivesNewAccounts" classname="io.github.matteopi.budgeting.data.AccountRepositoryTest" time="0.347" />
+    <testcase name="overdraftLimitIsStoredAndCanBeChanged" classname="io.github.matteopi.budgeting.data.AccountRepositoryTest" time="0.273" />
+    <testcase name="futureDatedTransactionsAreNotInTheBalanceYet" classname="io.github.matteopi.budgeting.data.AccountRepositoryTest" time="0.286" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.BackupRoundTripTest" tests="5" failures="0" errors="0" skipped="0" time="7.492" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="exportAndRestoreThroughTheBackupScreenKeepsDataAndPrivacySettings" classname="io.github.matteopi.budgeting.data.BackupRoundTripTest" time="1.962" />
+    <testcase name="theExportedFileIsVersion10AndCarriesTheFoodPlannerAndDiaryLists" classname="io.github.matteopi.budgeting.data.BackupRoundTripTest" time="1.414" />
+    <testcase name="theRecipeBookAndShoppingListSurviveBackupAndRestoreIntoAnEmptyDatabase" classname="io.github.matteopi.budgeting.data.BackupRoundTripTest" time="1.536" />
+    <testcase name="restoringASmallBackupLeavesNothingOfTheOldData" classname="io.github.matteopi.budgeting.data.BackupRoundTripTest" time="1.407" />
+    <testcase name="thePlannerSurvivesBackupAndRestore" classname="io.github.matteopi.budgeting.data.BackupRoundTripTest" time="1.173" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.CalendarChoiceTest" tests="1" failures="0" errors="0" skipped="0" time="0.602" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="ticksMadeOneAfterAnotherAreAllKept" classname="io.github.matteopi.budgeting.data.CalendarChoiceTest" time="0.602" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.CalendarProviderTest" tests="4" failures="0" errors="0" skipped="0" time="1.738" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="writingBackAddsUpdatesAndRemovesOnlyTheAppsOwnEvents" classname="io.github.matteopi.budgeting.data.CalendarProviderTest" time="0.492" />
+    <testcase name="theTimetableIsWrittenOnlyWhenAskedAndRemoveTakesEverythingTheAppAdded" classname="io.github.matteopi.budgeting.data.CalendarProviderTest" time="0.528" />
+    <testcase name="theAppReadsTheChosenCalendarsEventsOffline" classname="io.github.matteopi.budgeting.data.CalendarProviderTest" time="0.370" />
+    <testcase name="aRepeatingEventIsReadWithItsMovedDayAndWithoutItsCancelledOne" classname="io.github.matteopi.budgeting.data.CalendarProviderTest" time="0.348" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.DailyWorkerTest" tests="7" failures="0" errors="0" skipped="0" time="3.251" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="withAccountsItStoresAccuracySnapshots" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.670" />
+    <testcase name="noSnapshotsAreStoredWhenNoAccountIsInThePool" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.312" />
+    <testcase name="succeedsWhenRunRepeatedlyOnAnEmptyApp" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.355" />
+    <testcase name="aNewDayGetsANewSnapshot" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.666" />
+    <testcase name="itPostsDueAutoItemsAndLeavesConfirmItemsAlone" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.616" />
+    <testcase name="noSnapshotsAreStoredWhenTheOnlyPoolAccountIsArchived" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.331" />
+    <testcase name="succeedsOnAnEmptyApp" classname="io.github.matteopi.budgeting.data.DailyWorkerTest" time="0.301" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.DayRepositoryTest" tests="1" failures="0" errors="0" skipped="0" time="0.294" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theTimerPlacesItsChunkOverWhatItOverlapsAndAShortRunRecordsNothing" classname="io.github.matteopi.budgeting.data.DayRepositoryTest" time="0.294" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.DiaryRepositoryTest" tests="2" failures="0" errors="0" skipped="0" time="1.933" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="deletingARowPutsThePortionBackAndRestoringTakesItAgain" classname="io.github.matteopi.budgeting.data.DiaryRepositoryTest" time="1.067" />
+    <testcase name="eatingTakesAPortionWithItsSidesAndUndoPutsItBack" classname="io.github.matteopi.budgeting.data.DiaryRepositoryTest" time="0.866" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.FoodRepositoryTest" tests="10" failures="0" errors="0" skipped="0" time="9.908" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="deletingAnIngredientOutsideTheRepositoryKeepsTheLineWithoutIt" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.738" />
+    <testcase name="aBarcodeFindsItsIngredientAndCannotBeUsedTwice" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.267" />
+    <testcase name="anIngredientCanBeLinkedToAProductAndTheLinkIsClearedIfTheProductGoes" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.298" />
+    <testcase name="anArchivedIngredientIsNotMatchedByAnImport" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.778" />
+    <testcase name="anExistingIngredientIsMatchedByANameOrALearnedAliasAndTheBundleIsRemappedOnToIt" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.882" />
+    <testcase name="addingARecipeTwiceAddsTwoEntriesThatTheListSums" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.780" />
+    <testcase name="theStarterIngredientsKeepTheirNutritionPackPricePortionsAndUnknownValues" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="1.209" />
+    <testcase name="theStarterBookIsInsideTheApk" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.490" />
+    <testcase name="theStirFryAndTheChilliKeepTheirLinesStepsAndDetailsInOrder" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="0.763" />
+    <testcase name="importingTheBookAgainWithUseExistingAddsFourRecipesAndNoIngredients" classname="io.github.matteopi.budgeting.data.FoodRepositoryTest" time="3.703" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.ForecastServiceTest" tests="8" failures="0" errors="0" skipped="0" time="8.048" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="threeAccountsGiveExactlyTheirTotalAndNoShortfall" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="0.797" />
+    <testcase name="aNonPoolAccountIsForecastButNotInTheTotal" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="0.863" />
+    <testcase name="withNoAccountsTheStateIsReadyWithAnEmptyPool" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="0.639" />
+    <testcase name="theSnapshotsInputAndResultAgree" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="0.825" />
+    <testcase name="theZeroPointSettingReachesTheForecast" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="1.206" />
+    <testcase name="aRecurringRentRuleReducesSafeToSpend" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="1.221" />
+    <testcase name="addingATransactionProducesANewSnapshotThatReflectsIt" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="1.292" />
+    <testcase name="archivingAnAccountTakesItOutOfThePool" classname="io.github.matteopi.budgeting.data.ForecastServiceTest" time="1.205" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.HabitRepositoryTest" tests="1" failures="0" errors="0" skipped="0" time="0.325" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aRecordCountedHabitFillsItselfInFromExerciseChunks" classname="io.github.matteopi.budgeting.data.HabitRepositoryTest" time="0.325" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.ImportRepositoryTest" tests="14" failures="0" errors="0" skipped="0" time="5.079" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="importCreatesNormalTransactionsWithImportKeysAndABatch" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.338" />
+    <testcase name="undoingEveryImportInAnyOrderRestoresTheOriginalLedger" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.416" />
+    <testcase name="aSecondImportOfTheSameFileIsRejectedAndLeavesNoTrace" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.363" />
+    <testcase name="merchantRulesAreSavedAndUpsertedByMerchantKey" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.382" />
+    <testcase name="rowsAfterTheOpeningBalanceChangeTheBalanceNormally" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.313" />
+    <testcase name="undoingTwoImportsInReverseOrderRestoresEachStep" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.375" />
+    <testcase name="aFailedImportDoesNotSaveItsMerchantRules" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.339" />
+    <testcase name="aMatchingManualEntryIsAPossibleDuplicate" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.348" />
+    <testcase name="undoRestoresTheExactPreviousBalancesAndTransactions" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.401" />
+    <testcase name="anUndoneFileCanBeImportedAgain" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.383" />
+    <testcase name="aSecondImportOfEarlierRowsMovesTheOpeningBalanceAgainAndKeepsTheBalance" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.340" />
+    <testcase name="theSameRowsInAnotherAccountAreNew" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.354" />
+    <testcase name="importingTheSameFileAgainIsClassifiedAlreadyImported" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.329" />
+    <testcase name="undoingTheOlderImportFirstKeepsTheBalanceHistoryConsistent" classname="io.github.matteopi.budgeting.data.ImportRepositoryTest" time="0.398" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.MigrationTest" tests="15" failures="0" errors="0" skipped="0" time="10.901" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="migratingStraightFromVersion1To3RunsBothAutoMigrations" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.494" />
+    <testcase name="migratingStraightFromVersion1To8RunsAllSevenAutoMigrations" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.568" />
+    <testcase name="migratingFromVersion8To9KeepsTheHabitsAndAddsEmptyStudyTables" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.875" />
+    <testcase name="theVersion7FileOpensWithTheRealDatabaseClassAndTheDayRecordTablesWork" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.833" />
+    <testcase name="theVersion9FileOpensWithTheRealDatabaseClassAndTheStudyTablesWork" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.936" />
+    <testcase name="migratingFromVersion6To7KeepsTheTimetableAndAddsEmptyDayRecordTables" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.865" />
+    <testcase name="migratingFromVersion4To5KeepsEverythingAndAddsEmptyPlannerTables" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.804" />
+    <testcase name="migratingFromVersion9To10KeepsTheIngredientsAndAddsEmptyDiaryTables" classname="io.github.matteopi.budgeting.data.MigrationTest" time="1.046" />
+    <testcase name="migratingStraightFromVersion1To5RunsAllFourAutoMigrations" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.519" />
+    <testcase name="migratingToVersion2KeepsEveryExistingRowAndAddsTheReceiptTables" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.434" />
+    <testcase name="theVersion10FileOpensWithTheRealDatabaseClassAndTheDiaryTablesWork" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.802" />
+    <testcase name="migratingFromVersion3To4KeepsTheFoodRowsAndAddsWhatTheKitchenHas" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.646" />
+    <testcase name="migratingStraightFromVersion1To10RunsAllNineAutoMigrations" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.617" />
+    <testcase name="theVersion8FileOpensWithTheRealDatabaseClassAndTheHabitTablesWork" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.871" />
+    <testcase name="migratingStraightFromVersion1To7RunsAllSixAutoMigrations" classname="io.github.matteopi.budgeting.data.MigrationTest" time="0.591" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.PlannerAlarmsTest" tests="3" failures="0" errors="0" skipped="0" time="1.546" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="firingPostsWhatIsDueOnceAndSetsTheNextAlarm" classname="io.github.matteopi.budgeting.data.PlannerAlarmsTest" time="0.538" />
+    <testcase name="theEndOfDayReviewRemindsUntilTheDayIsFinished" classname="io.github.matteopi.budgeting.data.PlannerAlarmsTest" time="0.451" />
+    <testcase name="theAlarmIsSetForTheEarliestComingReminder" classname="io.github.matteopi.budgeting.data.PlannerAlarmsTest" time="0.557" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.PostingServiceTest" tests="11" failures="0" errors="0" skipped="0" time="3.936" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="skippingAScheduledItemMarksItSkippedWithoutPosting" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.348" />
+    <testcase name="anAutoScheduledItemDueTodayPostsOnce" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.361" />
+    <testcase name="aMonthlyRuleStartingInThePastPostsNothingRetroactively" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.327" />
+    <testcase name="aRuleStartingTodayIsTreatedAsAlreadyPaid" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.339" />
+    <testcase name="aRuleStartingTomorrowPostsExactlyOnceWhenItFallsDue" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.368" />
+    <testcase name="concurrentPostDueCallsNeverDuplicate" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.451" />
+    <testcase name="anInactiveRuleIsNeverPosted" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.320" />
+    <testcase name="confirmItemsAppearAsPendingAndAreNeverPostedAutomatically" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.391" />
+    <testcase name="confirmingAScheduledItemPostsTheEditedAmountAndDate" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.319" />
+    <testcase name="confirmingARecurringOccurrencePostsTheEditedAmountAndDate" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.390" />
+    <testcase name="aRuleThatIsDueTodayPostsExactlyOnce" classname="io.github.matteopi.budgeting.data.PostingServiceTest" time="0.322" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.ReceiptOcrTest" tests="2" failures="0" errors="0" skipped="0" time="9.511" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="pdfReceiptIsRenderedAndRead" classname="io.github.matteopi.budgeting.data.ReceiptOcrTest" time="4.856" />
+    <testcase name="imageFileIsReadThroughTheReceiptReader" classname="io.github.matteopi.budgeting.data.ReceiptOcrTest" time="4.655" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.ReceiptRepositoryTest" tests="5" failures="0" errors="0" skipped="0" time="1.649" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="savedIdsAreLinkedTogether" classname="io.github.matteopi.budgeting.data.ReceiptRepositoryTest" time="0.448" />
+    <testcase name="deletingOneReceiptLeavesAnotherUntouched" classname="io.github.matteopi.budgeting.data.ReceiptRepositoryTest" time="0.333" />
+    <testcase name="editingASplitTransactionKeepsItsReceiptId" classname="io.github.matteopi.budgeting.data.ReceiptRepositoryTest" time="0.314" />
+    <testcase name="aSingleCategoryReceiptKeepsOneTransactionWithItsReceiptId" classname="io.github.matteopi.budgeting.data.ReceiptRepositoryTest" time="0.290" />
+    <testcase name="learningTheSameNameAgainReusesTheProductIgnoringCase" classname="io.github.matteopi.budgeting.data.ReceiptRepositoryTest" time="0.264" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.ReceiptReviewViewModelTest" tests="3" failures="0" errors="0" skipped="0" time="1.124" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="anEmptyItemListCannotBeSaved" classname="io.github.matteopi.budgeting.data.ReceiptReviewViewModelTest" time="0.360" />
+    <testcase name="editsChangeTheCheckAndWhetherSavingIsAllowed" classname="io.github.matteopi.budgeting.data.ReceiptReviewViewModelTest" time="0.384" />
+    <testcase name="theDraftBecomesEditableItemsWithGuessedCategories" classname="io.github.matteopi.budgeting.data.ReceiptReviewViewModelTest" time="0.380" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.RecipeBundleImportTest" tests="1" failures="0" errors="0" skipped="0" time="0.874" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aRecipeFileIsReadAndItsRecipesAdded" classname="io.github.matteopi.budgeting.data.RecipeBundleImportTest" time="0.874" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.ReconcileTest" tests="5" failures="0" errors="0" skipped="0" time="1.535" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theBalanceEqualsTheRealBalanceAfterwards" classname="io.github.matteopi.budgeting.data.ReconcileTest" time="0.333" />
+    <testcase name="reconcilingTwiceTakesTheFirstReconciliationIntoAccount" classname="io.github.matteopi.budgeting.data.ReconcileTest" time="0.348" />
+    <testcase name="theSameBalanceStillLeavesARecordWithoutATransaction" classname="io.github.matteopi.budgeting.data.ReconcileTest" time="0.314" />
+    <testcase name="periodStartIsNeverAfterToday" classname="io.github.matteopi.budgeting.data.ReconcileTest" time="0.291" />
+    <testcase name="theUntrackedCategoryIsTheSystemCategoryForBothDirections" classname="io.github.matteopi.budgeting.data.ReconcileTest" time="0.249" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.SantanderPdfTest" tests="3" failures="0" errors="0" skipped="0" time="2.009" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theWrappedRowAndTheDecoyTableAreReadRight" classname="io.github.matteopi.budgeting.data.SantanderPdfTest" time="0.872" />
+    <testcase name="theDrawnStatementIsReadRowForRowWithNoProblems" classname="io.github.matteopi.budgeting.data.SantanderPdfTest" time="0.882" />
+    <testcase name="aMissingFileIsATypedError" classname="io.github.matteopi.budgeting.data.SantanderPdfTest" time="0.255" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.SettingsStoreTest" tests="22" failures="0" errors="0" skipped="0" time="5.708" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="historyStartRoundTripsAndCanBeCleared" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.250" />
+    <testcase name="aFreshInstallHasTheDefaultBudgetSettings" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.244" />
+    <testcase name="validStoredViewsAreReadBack" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.264" />
+    <testcase name="balanceViewRoundTripsAndNeverEndsUpAsEach" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.260" />
+    <testcase name="storedAllAndPoolViewsAreReadBack" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.238" />
+    <testcase name="countOptionalExtrasRoundTrips" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.256" />
+    <testcase name="replaceBudgetSettingsOverwritesEveryBudgetSetting" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.256" />
+    <testcase name="invalidStoredChartViewsFallBackToAllAccounts" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.261" />
+    <testcase name="invalidStoredBalanceViewsFallBackToAllAccounts" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.279" />
+    <testcase name="settersDoNotDisturbEachOther" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.305" />
+    <testcase name="theRecipesSettingsAreNotPartOfAppSettingsOrBackups" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.263" />
+    <testcase name="clearingAllCookingTicksLeavesOtherSettingsAlone" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.245" />
+    <testcase name="everyThemeAndDarkModeRoundTrips" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.283" />
+    <testcase name="unknownStoredEnumsFallBackToTheirDefaults" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.258" />
+    <testcase name="aFreshInstallCountsOptionalExtrasAndDoesNotLookBarcodesUpOnline" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.231" />
+    <testcase name="reminderSettingsRoundTrip" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.279" />
+    <testcase name="aFreshInstallHasTheDefaultAppSettings" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.239" />
+    <testcase name="bufferRoundTrips" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.253" />
+    <testcase name="defaultAccountRoundTripsAndCanBeCleared" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.260" />
+    <testcase name="chartAccountViewRoundTrips" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.232" />
+    <testcase name="zeroPointRoundTrips" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.266" />
+    <testcase name="privacyTogglesRoundTrip" classname="io.github.matteopi.budgeting.data.SettingsStoreTest" time="0.286" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.StatementImportChecksTest" tests="6" failures="0" errors="0" skipped="0" time="7.697" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="whenEveryRowIsMatchedToAnEntryNothingIsImportedAndNoBatchIsMade" classname="io.github.matteopi.budgeting.data.StatementImportChecksTest" time="0.420" />
+    <testcase name="theShortcutKeepsDuplicatesAsEnteredAndAnEntryCanBeMovedToAnotherAccount" classname="io.github.matteopi.budgeting.data.StatementImportChecksTest" time="1.589" />
+    <testcase name="aStatementThatWasAlreadyImportedHasNothingToAskAndNothingToImport" classname="io.github.matteopi.budgeting.data.StatementImportChecksTest" time="2.249" />
+    <testcase name="aCsvIsCheckedTooAndItsBalanceColumnGivesTheClosingBalance" classname="io.github.matteopi.budgeting.data.StatementImportChecksTest" time="0.545" />
+    <testcase name="aRowTheStatementReaderDoubtsCanBeLeftOutAndTheBalanceCardFollows" classname="io.github.matteopi.budgeting.data.StatementImportChecksTest" time="1.279" />
+    <testcase name="matchingFixingDeletingAndRecordingTheDifferenceLeaveTheLedgerAgreeingWithTheStatement" classname="io.github.matteopi.budgeting.data.StatementImportChecksTest" time="1.615" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.StatementImportViewModelTest" tests="6" failures="0" errors="0" skipped="0" time="7.880" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="rowsBeforeTheOpeningBalancesAreNotCountedTwiceOnEitherAccount" classname="io.github.matteopi.budgeting.data.StatementImportViewModelTest" time="1.355" />
+    <testcase name="theCategoriseStepOffersTheRightRowsAsMovesBetweenAccounts" classname="io.github.matteopi.budgeting.data.StatementImportViewModelTest" time="1.265" />
+    <testcase name="aTransferWithNoOtherAccountInTheAppIsASingleLegAndNothingElseChanges" classname="io.github.matteopi.budgeting.data.StatementImportViewModelTest" time="1.332" />
+    <testcase name="turningTheSwitchOffMakesGroupsOrdinarySpendingAgain" classname="io.github.matteopi.budgeting.data.StatementImportViewModelTest" time="1.337" />
+    <testcase name="aPdfThatIsNotASantanderStatementStaysOnThePickerWithAClearMessage" classname="io.github.matteopi.budgeting.data.StatementImportViewModelTest" time="0.645" />
+    <testcase name="importingTheSameStatementAgainFindsEveryRowAlreadyImported" classname="io.github.matteopi.budgeting.data.StatementImportViewModelTest" time="1.946" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.TaskRepositoryTest" tests="3" failures="0" errors="0" skipped="0" time="0.850" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aTaskIsSavedWithItsChecklistAndEditedInPlace" classname="io.github.matteopi.budgeting.data.TaskRepositoryTest" time="0.302" />
+    <testcase name="movingATaskKeepsItsTime" classname="io.github.matteopi.budgeting.data.TaskRepositoryTest" time="0.257" />
+    <testcase name="moduleCodesAreUniqueAndDeletingAModuleKeepsItsTasks" classname="io.github.matteopi.budgeting.data.TaskRepositoryTest" time="0.291" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.TimetableRepositoryTest" tests="4" failures="0" errors="0" skipped="0" time="1.178" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="calendarLinksAreReplacedByItemAndTheirEventsHideFromTheTimeline" classname="io.github.matteopi.budgeting.data.TimetableRepositoryTest" time="0.302" />
+    <testcase name="aWeekCanBeCancelledOrChangedAndPutBack" classname="io.github.matteopi.budgeting.data.TimetableRepositoryTest" time="0.285" />
+    <testcase name="anEntryIsSavedEditedAndDeletedWithUndo" classname="io.github.matteopi.budgeting.data.TimetableRepositoryTest" time="0.290" />
+    <testcase name="copyingATermAddsItsOwnEntriesForTheNextTerm" classname="io.github.matteopi.budgeting.data.TimetableRepositoryTest" time="0.301" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.TransactionEditingTest" tests="10" failures="0" errors="0" skipped="0" time="3.694" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="notATransferLeavesOtherTransfersAlone" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.376" />
+    <testcase name="notInTheAppRemovesTheOtherLegAndLeavesALoneOne" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.357" />
+    <testcase name="aLoneLegGainsItsMissingSide" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.345" />
+    <testcase name="theEditsMadeInTheSheetAreSavedWithTheConversion" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.352" />
+    <testcase name="aNormalTransactionBecomesALoneTransferLegWhenTheOtherAccountIsNotInTheApp" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.360" />
+    <testcase name="recategoriseChangesTheOtherTransactionsOfTheSameMerchant" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.445" />
+    <testcase name="amountDateAndLabelAreChangedOnBothLegs" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.354" />
+    <testcase name="anIncomeBecomesTheIncomingLegAndTheOtherAccountGetsTheOutgoingOne" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.382" />
+    <testcase name="notATransferCanKeepTheReceivingSide" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.363" />
+    <testcase name="theDirectionOfATransferCanBeSwapped" classname="io.github.matteopi.budgeting.data.TransactionEditingTest" time="0.360" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.data.TransactionRepositoryTest" tests="10" failures="0" errors="0" skipped="0" time="3.344" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="deletingTheSourceLegAlsoRemovesBothLegs" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.328" />
+    <testcase name="incomeIsStoredPositiveAndRaisesTheBalance" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.325" />
+    <testcase name="logPresetWithNoAccountAtAllFails" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.261" />
+    <testcase name="logPresetFallsBackToTheDefaultAccount" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.359" />
+    <testcase name="aTransferCreatesTwoOppositeLegsSharingAGroupId" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.332" />
+    <testcase name="aTransferAmountIsTreatedAsAMagnitude" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.344" />
+    <testcase name="aTransferDoesNotChangeTheTotalAcrossAccounts" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.343" />
+    <testcase name="logPresetForAnIncomePresetIsPositive" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.341" />
+    <testcase name="updatingANormalTransactionLeavesOthersAlone" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.381" />
+    <testcase name="addReturnsDistinctIdsAndKeepsEveryTransaction" classname="io.github.matteopi.budgeting.data.TransactionRepositoryTest" time="0.330" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.AccountHistoryTest" tests="4" failures="0" errors="0" skipped="0" time="55.563" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theAccountPageOpensItsHistoryFromTheButtonAndFromTheBalanceCard" classname="io.github.matteopi.budgeting.ui.AccountHistoryTest" time="9.205" />
+    <testcase name="theStartingBalanceCanBeEditedAndMovedEarlier" classname="io.github.matteopi.budgeting.ui.AccountHistoryTest" time="18.206" />
+    <testcase name="anEarlierDateMovesARowIntoAnEarlierMonth" classname="io.github.matteopi.budgeting.ui.AccountHistoryTest" time="17.819" />
+    <testcase name="theRangeChipsChangeTheSummaryOfBalancesAndMoney" classname="io.github.matteopi.budgeting.ui.AccountHistoryTest" time="10.333" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.AccountsTest" tests="5" failures="0" errors="0" skipped="0" time="69.175" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="addAccountsFromHome" classname="io.github.matteopi.budgeting.ui.AccountsTest" time="19.809" />
+    <testcase name="addAccountFormValidatesItsFields" classname="io.github.matteopi.budgeting.ui.AccountsTest" time="9.266" />
+    <testcase name="accountDetailShowsBalancesAndTransfersMoneyBetweenAccounts" classname="io.github.matteopi.budgeting.ui.AccountsTest" time="12.603" />
+    <testcase name="updateBalancePreviewsTheGapAndRecordsAnUntrackedEntry" classname="io.github.matteopi.budgeting.ui.AccountsTest" time="16.515" />
+    <testcase name="deleteAnAccountAfterConfirmation" classname="io.github.matteopi.budgeting.ui.AccountsTest" time="10.982" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.ActivityTest" tests="2" failures="0" errors="0" skipped="0" time="19.484" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="emptyStateAndTheAddButton" classname="io.github.matteopi.budgeting.ui.ActivityTest" time="7.941" />
+    <testcase name="deletingATransactionAsksForConfirmation" classname="io.github.matteopi.budgeting.ui.ActivityTest" time="11.543" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.AddRecipeTest" tests="3" failures="0" errors="0" skipped="0" time="35.564" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aRecipeInTheExactFormatIsAddedStraightAwayAndOpens" classname="io.github.matteopi.budgeting.ui.AddRecipeTest" time="10.249" />
+    <testcase name="aPastedRecipeIsMatchedToTheIngredientsReviewedAndSaved" classname="io.github.matteopi.budgeting.ui.AddRecipeTest" time="17.469" />
+    <testcase name="anExactFormatRecipeSharedIntoTheAppUsesTheIngredientsAlreadyThere" classname="io.github.matteopi.budgeting.ui.AddRecipeTest" time="7.846" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.DayRecordTest" tests="1" failures="0" errors="0" skipped="0" time="14.795" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theReviewFillsInConfirmsAndFinishesYesterday" classname="io.github.matteopi.budgeting.ui.DayRecordTest" time="14.795" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.DiaryTest" tests="3" failures="0" errors="0" skipped="0" time="57.788" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="waterAddsAGlassAtATime" classname="io.github.matteopi.budgeting.ui.DiaryTest" time="6.489" />
+    <testcase name="theChilliIsCookedIntoTheKitchenAndEatenWithRice" classname="io.github.matteopi.budgeting.ui.DiaryTest" time="24.297" />
+    <testcase name="toastAndAQuickEntryGoIntoTheDiaryAndCanBeDeletedAndUndone" classname="io.github.matteopi.budgeting.ui.DiaryTest" time="27.002" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.EditPastTransactionsTest" tests="3" failures="0" errors="0" skipped="0" time="54.404" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aTransferCanBePointedAtAnotherAccountOrAtOneNotInTheApp" classname="io.github.matteopi.budgeting.ui.EditPastTransactionsTest" time="21.255" />
+    <testcase name="changingACategoryOffersToChangeTheSameMerchantEverywhere" classname="io.github.matteopi.budgeting.ui.EditPastTransactionsTest" time="20.742" />
+    <testcase name="theQuestionAlsoFollowsAnEditMadeFromAnAccountsHistory" classname="io.github.matteopi.budgeting.ui.EditPastTransactionsTest" time="12.407" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.FoodListTest" tests="2" failures="0" errors="0" skipped="0" time="25.538" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aPastedRecipeTakesItsUnknownLinesFromTheFoodList" classname="io.github.matteopi.budgeting.ui.FoodListTest" time="13.875" />
+    <testcase name="aNewIngredientIsFilledInFromTheFoodList" classname="io.github.matteopi.budgeting.ui.FoodListTest" time="11.663" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.ForecastAndInsightsTest" tests="3" failures="0" errors="0" skipped="0" time="62.427" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="insightsSwitchesPeriodsCategoriesAndAccountViews" classname="io.github.matteopi.budgeting.ui.ForecastAndInsightsTest" time="20.854" />
+    <testcase name="whatIfScenarioIsComparedAppliedAndDeleted" classname="io.github.matteopi.budgeting.ui.ForecastAndInsightsTest" time="30.171" />
+    <testcase name="forecastChartCanBeShownForAllAccountsOneAccountOrEachAccount" classname="io.github.matteopi.budgeting.ui.ForecastAndInsightsTest" time="11.402" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.HabitsTest" tests="1" failures="0" errors="0" skipped="0" time="14.457" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aLimitAddedInTheEditorGoesOver" classname="io.github.matteopi.budgeting.ui.HabitsTest" time="14.457" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" tests="7" failures="0" errors="0" skipped="0" time="89.528" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="presetsCanBeAddedReorderedAndDeleted" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="21.444" />
+    <testcase name="homeShowsTheHeroAccountsAndRecentActivity" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="8.246" />
+    <testcase name="overdraftZeroPointAndBufferChangeWhatHomeShows" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="12.588" />
+    <testcase name="privacyTogglesRemindersAndForecastOptionsDoNotCrash" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="16.882" />
+    <testcase name="aboutShowsWhenAndWhatTheForecastLastComputed" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="5.969" />
+    <testcase name="settingsDefaultAccountCanBeChangedAndQuickAddFollows" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="10.801" />
+    <testcase name="accountsOutsideSafeToSpendAreInAllAccountsButNotInTheSafeToSpendAccounts" classname="io.github.matteopi.budgeting.ui.HomeAndSettingsTest" time="13.598" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.IngredientsAndShoppingTest" tests="2" failures="0" errors="0" skipped="0" time="43.372" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theShoppingListSumsTheRecipesAndTicksOff" classname="io.github.matteopi.budgeting.ui.IngredientsAndShoppingTest" time="17.394" />
+    <testcase name="aNewPackPriceChangesTheRecipesCostAndPortionsAndArchivingWork" classname="io.github.matteopi.budgeting.ui.IngredientsAndShoppingTest" time="25.978" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.KitchenTest" tests="1" failures="0" errors="0" skipped="0" time="11.868" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aBatchIsCookedFrozenThrownAwayAndEaten" classname="io.github.matteopi.budgeting.ui.KitchenTest" time="11.868" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.NavigationSmokeTest" tests="1" failures="0" errors="0" skipped="0" time="17.524" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="bottomBarTabsAllOpen" classname="io.github.matteopi.budgeting.ui.NavigationSmokeTest" time="17.524" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.PickersTest" tests="4" failures="0" errors="0" skipped="0" time="58.240" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="accountAndCategoryDropDownsOpenAndTheSelectionSticks" classname="io.github.matteopi.budgeting.ui.PickersTest" time="15.981" />
+    <testcase name="pickersWorkInsideABottomSheet" classname="io.github.matteopi.budgeting.ui.PickersTest" time="12.306" />
+    <testcase name="datePickerDisablesFutureDaysWhenTheFieldHasAMaximum" classname="io.github.matteopi.budgeting.ui.PickersTest" time="11.678" />
+    <testcase name="dateFieldInADialogOpensThePickerAndChoosingADayUpdatesIt" classname="io.github.matteopi.budgeting.ui.PickersTest" time="18.275" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.PlanTest" tests="2" failures="0" errors="0" skipped="0" time="40.760" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="recurringRentWithAPastStartIsTreatedAsAlreadyPaidAndNothingIsPosted" classname="io.github.matteopi.budgeting.ui.PlanTest" time="21.974" />
+    <testcase name="oneOffScheduledItemCanBeAddedEditedAndDeleted" classname="io.github.matteopi.budgeting.ui.PlanTest" time="18.786" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.QuickAddTest" tests="3" failures="0" errors="0" skipped="0" time="27.776" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="outAndInToggleSwapTheCategories" classname="io.github.matteopi.budgeting.ui.QuickAddTest" time="12.075" />
+    <testcase name="withoutAccountsTheCardAsksToOpenTheApp" classname="io.github.matteopi.budgeting.ui.QuickAddTest" time="5.541" />
+    <testcase name="theAccountChipDefaultsToTheDefaultAccountAndCanBeChanged" classname="io.github.matteopi.budgeting.ui.QuickAddTest" time="10.160" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.ReceiptReviewTest" tests="3" failures="0" errors="0" skipped="0" time="49.732" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aReceiptWithNoReadableItemsCanBeTypedIn" classname="io.github.matteopi.budgeting.ui.ReceiptReviewTest" time="9.677" />
+    <testcase name="sharedReceiptIsReviewedCorrectedCategorisedAndSavedAsSplitTransactions" classname="io.github.matteopi.budgeting.ui.ReceiptReviewTest" time="26.622" />
+    <testcase name="changingTheDateAndTheReplaceSwitchControlWhatSavingDoes" classname="io.github.matteopi.budgeting.ui.ReceiptReviewTest" time="13.433" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.ReceiptsTest" tests="4" failures="0" errors="0" skipped="0" time="36.366" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="receiptDetailShowsHeaderItemsAndTheTransactionsItWasSplitInto" classname="io.github.matteopi.budgeting.ui.ReceiptsTest" time="7.668" />
+    <testcase name="deletingCanKeepTheSplitTransactions" classname="io.github.matteopi.budgeting.ui.ReceiptsTest" time="10.660" />
+    <testcase name="deletingMergesTheSplitBackIntoOneTransactionByDefault" classname="io.github.matteopi.budgeting.ui.ReceiptsTest" time="10.572" />
+    <testcase name="allItemsListsEveryBoughtProduct" classname="io.github.matteopi.budgeting.ui.ReceiptsTest" time="7.466" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.RecipeAdditionsTest" tests="3" failures="0" errors="0" skipped="0" time="70.237" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aRecipeCopiedFromAChatIsPastedInOneTap" classname="io.github.matteopi.budgeting.ui.RecipeAdditionsTest" time="14.593" />
+    <testcase name="copyRecipeCopiesThePasteFormatWhichPastesBackAsACopy" classname="io.github.matteopi.budgeting.ui.RecipeAdditionsTest" time="18.665" />
+    <testcase name="timersStartBeforeCookKeepRunningInTheCookingViewAndSayTimesUp" classname="io.github.matteopi.budgeting.ui.RecipeAdditionsTest" time="36.979" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.RecipesViewTest" tests="3" failures="0" errors="0" skipped="0" time="28.109" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theRecipeScreenShowsTheNumbersCuesAndStorageAndScales" classname="io.github.matteopi.budgeting.ui.RecipesViewTest" time="8.767" />
+    <testcase name="optionalExtrasCanBeLeftOutAndTheRatingAndNotesAreKept" classname="io.github.matteopi.budgeting.ui.RecipesViewTest" time="13.689" />
+    <testcase name="theStarterRecipesAreAddedFromTheEmptyStateWithTheirNumbers" classname="io.github.matteopi.budgeting.ui.RecipesViewTest" time="5.653" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.SectionSwitchTest" tests="3" failures="0" errors="0" skipped="0" time="57.919" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theLastSectionOpensNextTime" classname="io.github.matteopi.budgeting.ui.SectionSwitchTest" time="16.403" />
+    <testcase name="backOnTodayLeavesTheApp" classname="io.github.matteopi.budgeting.ui.SectionSwitchTest" time="9.859" />
+    <testcase name="theChooserMovesBetweenTheThreeSectionsAndEachHasItsOwnTabs" classname="io.github.matteopi.budgeting.ui.SectionSwitchTest" time="31.657" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.StatementImportPdfTest" tests="1" failures="0" errors="0" skipped="0" time="7.769" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aSharedSantanderStatementIsReviewedAndImportedWithTheBalanceCheck" classname="io.github.matteopi.budgeting.ui.StatementImportPdfTest" time="7.769" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.ui.SuggestionsTest" tests="2" failures="0" errors="0" skipped="0" time="20.240" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aDayOffClearsTheDay" classname="io.github.matteopi.budgeting.ui.SuggestionsTest" time="13.095" />
+    <testcase name="anotherTimeOffersTheTimeAfterAndUndoBringsItBack" classname="io.github.matteopi.budgeting.ui.SuggestionsTest" time="7.145" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.widget.LogPresetActionTest" tests="5" failures="0" errors="0" skipped="0" time="1.906" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="aPresetDeletedAfterTheWidgetWasDrawnLogsNothing" classname="io.github.matteopi.budgeting.widget.LogPresetActionTest" time="0.344" />
+    <testcase name="tappingAPresetLogsOneNormalTransactionOnTheDefaultAccount" classname="io.github.matteopi.budgeting.widget.LogPresetActionTest" time="0.426" />
+    <testcase name="aTapWithoutAPresetIdLogsNothing" classname="io.github.matteopi.budgeting.widget.LogPresetActionTest" time="0.358" />
+    <testcase name="aPresetWithItsOwnAccountIsLoggedOnThatAccountInsteadOfTheDefault" classname="io.github.matteopi.budgeting.widget.LogPresetActionTest" time="0.428" />
+    <testcase name="anUnknownPresetIdLogsNothing" classname="io.github.matteopi.budgeting.widget.LogPresetActionTest" time="0.350" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" tests="9" failures="0" errors="0" skipped="0" time="4.488" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="tallWidgetShowsAtMostThreePresetButtons" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.488" />
+    <testcase name="wideWidgetShowsNoPresetButtonsEvenWhenPresetsAreGiven" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.504" />
+    <testcase name="hiddenAmountsStayHiddenOnTheTallLayoutToo" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.520" />
+    <testcase name="tallWidgetShowsTheAmountTheDaysLineAndAButtonForEachPreset" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.516" />
+    <testcase name="smallWidgetShowsNoPresetButtonsEvenWhenPresetsAreGiven" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.511" />
+    <testcase name="setUpMessageShowsItsTextAndNoAmount" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.475" />
+    <testcase name="openAppMessageShowsItsText" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.520" />
+    <testcase name="smallWidgetShowsTheWeeklyAmountAndThePlusButton" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.481" />
+    <testcase name="smallWidgetHasNoDaysLine" classname="io.github.matteopi.budgeting.widget.SafeToSpendWidgetContentTest" time="0.473" />
+  </testsuite>
+  <testsuite name="io.github.matteopi.budgeting.widget.planner.PlannerWidgetContentTest" tests="2" failures="0" errors="0" skipped="0" time="0.994" timestamp="2026-12-04T16:41:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="theWideWidgetAddsTodaysTasksAndTheTimer" classname="io.github.matteopi.budgeting.widget.planner.PlannerWidgetContentTest" time="0.497" />
+    <testcase name="theSmallWidgetShowsTheNextClassAndTheFreeTime" classname="io.github.matteopi.budgeting.widget.planner.PlannerWidgetContentTest" time="0.497" />
+  </testsuite>
+</testsuites>
